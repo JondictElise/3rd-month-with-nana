@@ -158,6 +158,9 @@ photos.forEach((src, i) => {
 
 
 // Splash screen enter animation.
+const psyduckCry = new Audio('assets/sounds/cries_pokemon_legacy_54.ogg');
+psyduckCry.preload = 'auto';
+psyduckCry.volume = 0.8;
 const splash = document.querySelector('#splash');
 const enterDuck = document.querySelector('#enterDuck');
 const enterButton = document.querySelector('#enterWorld');
@@ -186,6 +189,8 @@ if (splash && enterDuck && enterButton) {
     }
     enterButton.addEventListener('click', () => {
         if (enterDuck.classList.contains('explode')) return;
+        // Play directly on the tap so mobile browsers permit audio.
+        psyduckCry.play().catch(() => { /* Continue silently if audio is unavailable. */ });
         enterDuck.classList.add('explode');
         enterButton.disabled = true;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
